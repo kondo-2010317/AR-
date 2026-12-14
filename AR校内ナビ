@@ -1,0 +1,26 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "AR校内ナビゲーション" },
+      { name: "description", content: "カメラ映像に道順を重ねて校内を案内するARナビゲーション" },
+      { property: "og:title", content: "AR校内ナビゲーション" },
+      { property: "og:description", content: "カメラ映像に道順を重ねて校内を案内するARナビゲーション" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return (
+    <iframe
+      src="/app.html"
+      title="AR校内ナビゲーション"
+      allow="camera; microphone; geolocation; accelerometer; gyroscope; magnetometer; fullscreen"
+      className="fixed inset-0 h-full w-full border-0"
+    />
+  );
+}
